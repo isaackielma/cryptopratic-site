@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 314 314">
+  <!-- Icon: Green top arc -->
+  <path fill="#3bb16a" d="M314 157C314 71.5 243.5 0 157 0C71.5 0 0 71.5 0 157h87.2c0-38 31.8-69.8 69.8-69.8s69.8 31.8 69.8 69.8z"/>
+
+  <!-- Icon: Blue bottom arc -->
+  <path fill="#0387ad" d="M0 157c0 85.5 71.5 157 157 157s157-71.5 157-157h-87.2c0 38-31.8 69.8-69.8 69.8s-69.8-31.8-69.8-69.8z"/>
+
+  <!-- Icon: Gold center circle -->
+  <circle fill="#eeba2b" cx="157" cy="157" r="71.4"/>
+</svg>
