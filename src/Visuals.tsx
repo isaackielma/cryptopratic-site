@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ANGLES, tri } from "./Logo";
+import { ANGLES, piece } from "./Logo";
 
 export const reduceMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -79,7 +79,7 @@ export function HexActor() {
     const host = el.current;
     if (!host || reduceMotion()) return;
     document.documentElement.classList.add("hex-on");
-    const tris = Array.from(host.querySelectorAll<SVGPolygonElement>("polygon"));
+    const tris = Array.from(host.querySelectorAll<SVGPathElement>("path"));
     const BASE = 400;
     let x = innerWidth / 2, y = innerHeight / 2, s = 0.2, o = 0, spread = 1, rot = 0, vel = 0, lastY = scrollY, spin = 0, last = performance.now();
     let raf = 0;
@@ -153,7 +153,7 @@ export function HexActor() {
           </linearGradient>
         </defs>
         {ANGLES.map((d, i) => (
-          <polygon key={d} points={tri(d)} fill={i < 3 ? "url(#hx-pink)" : "var(--hex-right)"} stroke={i < 3 ? "#E62987" : "var(--hex-right-stroke)"} strokeWidth="7" strokeLinejoin="round" style={{ transformOrigin: "50px 50px", transformBox: "view-box" }} />
+          <path key={d} d={piece(d)} fill={i < 3 ? "url(#hx-pink)" : "var(--hex-right)"} style={{ transformOrigin: "50px 50px", transformBox: "view-box" }} />
         ))}
       </svg>
     </div>
@@ -167,14 +167,11 @@ export function HexStill({ spread = 0 }: { spread?: number }) {
       {ANGLES.map((d, i) => {
         const a = (d * Math.PI) / 180;
         return (
-          <polygon
+          <path
             key={d}
-            points={tri(d)}
+            d={piece(d)}
             transform={`translate(${Math.cos(a) * spread * 26} ${Math.sin(a) * spread * 26})`}
             fill={i < 3 ? "#E62987" : "var(--hex-right)"}
-            stroke={i < 3 ? "#E62987" : "var(--hex-right-stroke)"}
-            strokeWidth="7"
-            strokeLinejoin="round"
           />
         );
       })}
@@ -193,7 +190,7 @@ export function Card3D() {
               Array.from({ length: 9 }, (_, c) => {
                 const cx = c * 26 + (r % 2 ? 13 : 0), cy = r * 23;
                 return ANGLES.map((d, i) => (
-                  <polygon key={`${r}-${c}-${i}`} points={tri(d)} transform={`translate(${cx - 6} ${cy - 6}) scale(.12)`} fill="#fff" opacity={0.05 + ((r + c + i) % 4) * 0.025} />
+                  <path key={`${r}-${c}-${i}`} d={piece(d)} transform={`translate(${cx - 6} ${cy - 6}) scale(.12)`} fill="#fff" opacity={0.05 + ((r + c + i) % 4) * 0.025} />
                 ));
               }),
             )}
@@ -202,7 +199,7 @@ export function Card3D() {
           <svg className="cf-nfc" viewBox="0 0 24 24"><path d="M8 6c2 3 2 9 0 12M12 4c3 4 3 12 0 16M16 2c4 5 4 15 0 20" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" /></svg>
           <span className="cf-brand">
             crypt
-            <svg viewBox="0 0 100 100">{ANGLES.map((d) => <polygon key={d} points={tri(d)} fill="#fff" stroke="#fff" strokeWidth="7" strokeLinejoin="round" />)}</svg>
+            <svg viewBox="0 0 100 100">{ANGLES.map((d) => <path key={d} d={piece(d)} fill="#fff" />)}</svg>
             pratic
           </span>
           <span className="cf-num">•••• •••• •••• 2026</span>
@@ -366,7 +363,7 @@ export function Phone({ screens }: { screens: string[] }) {
       <div className="ph-notch" />
       <div className="ph-screen">
         <div className="ph-s ph-s0">
-          <svg viewBox="0 0 100 100" className="ph-logo">{ANGLES.map((d, i) => <polygon key={d} points={tri(d)} fill={i < 3 ? "#E62987" : "#fff"} stroke={i < 3 ? "#E62987" : "#fff"} strokeWidth="7" strokeLinejoin="round" />)}</svg>
+          <svg viewBox="0 0 100 100" className="ph-logo">{ANGLES.map((d, i) => <path key={d} d={piece(d)} fill={i < 3 ? "#E62987" : "#fff"} />)}</svg>
           <span className="ph-spin" />
         </div>
         <div className="ph-s ph-s1">
