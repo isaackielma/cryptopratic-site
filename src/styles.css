@@ -148,7 +148,8 @@ p { margin: 0; }
 .pillar-copy h2 { font-size: clamp(38px, 5vw, 72px); }
 .pillar-k { display: inline-flex; align-items: baseline; gap: 10px; font: 800 13px/1 var(--f); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); }
 .pillar-k em { font: 900 48px/1 var(--f); font-style: normal; color: var(--pink); letter-spacing: -.04em; }
-@media (max-width: 900px) { .pillar { min-height: 0; } .pillar-grid { grid-template-columns: 1fr; } .pillar-alt .pillar-vis { order: 2; } }
+@media (max-width: 900px) { .pillar { min-height: 0; } .pillar-grid { grid-template-columns: minmax(0, 1fr); } .pillar-alt .pillar-vis { order: 2; } }
+.pillar > .wrap { min-width: 0; width: 100%; }
 
 /* card */
 .card-stage { position: relative; perspective: 1400px; display: grid; place-items: center; min-height: 420px; }

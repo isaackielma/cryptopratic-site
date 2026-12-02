@@ -108,8 +108,14 @@ export function useMotion(root: RefObject<HTMLElement | null>, deps: unknown[]) 
       /* Who are you: the profiles slide in, the panel rises. */
       const whoBtns = q(".who-list button");
       if (whoBtns.length) {
-        gsap.from(whoBtns, { x: -50, autoAlpha: 0, duration: 0.85, stagger: 0.07, ease: EASE, scrollTrigger: once(whoBtns[0], "top 88%") });
-        gsap.from(q(".who-panel"), { y: 70, rotationX: 10, transformPerspective: 1200, autoAlpha: 0, duration: 1.1, ease: EASE, scrollTrigger: once(".who-panel", "top 90%"), clearProps: "transform" });
+        // The buttons have their own CSS transition on transform: pause it while GSAP slides them in, then hand back
+        // (otherwise the two fight and the buttons freeze part-way, cut off at the left edge).
+        gsap.set(whoBtns, { transition: "none" });
+        gsap.fromTo(whoBtns, { x: -50, autoAlpha: 0 }, {
+          x: 0, autoAlpha: 1, duration: 0.85, stagger: 0.07, ease: EASE, scrollTrigger: once(whoBtns[0], "top 88%"),
+          onComplete: () => gsap.set(whoBtns, { clearProps: "transform,transition,opacity,visibility" }),
+        });
+        // The panel keeps its own CSS entrance (it replays on every pick); a second GSAP entrance could leave it hidden.
       }
 
       /* How it works: each step lights up as it crosses the middle, and the phone shows its screen. */
@@ -129,11 +135,12 @@ export function useMotion(root: RefObject<HTMLElement | null>, deps: unknown[]) 
       /* Trust and partners rise in 3D. */
       const rise = (sel: string) => {
         const items = q(sel);
-        if (items.length)
-          gsap.fromTo(items, { y: 70, rotationX: 35, transformPerspective: 900, autoAlpha: 0 }, {
-            y: 0, rotationX: 0, autoAlpha: 1, duration: 1.05, stagger: 0.1, ease: EASE, scrollTrigger: once(items[0], "top 88%"),
-            onComplete: () => gsap.set(items, { clearProps: "transform" }),
-          });
+        if (!items.length) return;
+        gsap.set(items, { transition: "none" });
+        gsap.fromTo(items, { y: 70, rotationX: 35, transformPerspective: 900, autoAlpha: 0 }, {
+          y: 0, rotationX: 0, autoAlpha: 1, duration: 1.05, stagger: 0.1, ease: EASE, scrollTrigger: once(items[0], "top 88%"),
+          onComplete: () => gsap.set(items, { clearProps: "transform,transition" }),
+        });
       };
       rise(".trust-i");
       rise(".logo-tile");
