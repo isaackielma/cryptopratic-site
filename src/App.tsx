@@ -30,6 +30,47 @@ export const countryLang = (zone?: string, browser?: string): Lang => {
   const l = (browser || "en").slice(0, 2);
   return l === "pt" ? "pt" : l === "es" ? "es" : "en";
 };
+const PT_COUNTRIES = ["BR", "PT", "AO", "MZ", "CV", "GW", "ST", "TL"];
+const ES_COUNTRIES = ["ES", "AR", "UY", "MX", "CO", "CL", "PE", "VE", "EC", "BO", "PY", "GT", "HN", "SV", "NI", "CR", "PA", "CU", "DO", "PR", "GQ"];
+export const langOfCountry = (cc: string): Lang => (PT_COUNTRIES.includes(cc) ? "pt" : ES_COUNTRIES.includes(cc) ? "es" : "en");
+
+/**
+ * Where the visitor's connection is, as a two-letter country code, or null if it cannot be found within
+ * a second and a half. Asks Cloudflare's trace endpoint (it answers "loc=BR"); nothing is stored but the
+ * country, for this browser session.
+ */
+async function countryByNetwork(): Promise<string | null> {
+  try {
+    const saved = sessionStorage.getItem("cp-country");
+    if (saved) return saved;
+  } catch {
+    /* ignore */
+  }
+  const ask = async (url: string) => {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 1500);
+    try {
+      const txt = await (await fetch(url, { signal: ctl.signal, cache: "no-store" })).text();
+      const m = /^loc=([A-Z]{2})$/m.exec(txt);
+      if (!m) throw new Error("no country");
+      return m[1];
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+  try {
+    const cc = await Promise.any([ask("/cdn-cgi/trace"), ask("https://www.cloudflare.com/cdn-cgi/trace")]);
+    try {
+      sessionStorage.setItem("cp-country", cc);
+    } catch {
+      /* ignore */
+    }
+    return cc;
+  } catch {
+    return null;
+  }
+}
+
 const visitorLang = (): Lang => {
   let zone: string | undefined;
   try {
@@ -82,6 +123,29 @@ export function App() {
   const [menu, setMenu] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const t = COPY[lang];
+  // Language order: the visitor's own pick, then the country of their connection, then the device's
+  // time zone, then the system language. The page opens on the time-zone guess and corrects itself
+  // if the connection says otherwise.
+  useEffect(() => {
+    let live = true;
+    try {
+      if (localStorage.getItem("cp-lang-choice")) return;
+    } catch {
+      /* ignore */
+    }
+    void countryByNetwork().then((cc) => {
+      let picked = false;
+      try {
+        picked = !!localStorage.getItem("cp-lang-choice"); // the visitor may have picked while we were asking
+      } catch {
+        /* ignore */
+      }
+      if (live && cc && !picked) setLang(langOfCountry(cc));
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
   // A language picked by hand is remembered; otherwise each visit follows the visitor's country.
   const chooseLang = (l: Lang) => {
     setLang(l);
