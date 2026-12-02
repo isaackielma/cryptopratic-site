@@ -121,7 +121,7 @@ p { margin: 0; }
 .hex-on .slot > .hex-still { visibility: hidden; }
 .hex-actor { position: fixed; left: 0; top: 0; width: 400px; height: 400px; z-index: 40; pointer-events: none; opacity: 0; will-change: transform, opacity; filter: drop-shadow(0 40px 60px rgba(230, 41, 135, .4)); }
 .hex-actor svg { width: 100%; height: 100%; overflow: visible; }
-.hex-actor polygon { transition: none; }
+.hex-actor path { transition: none; }
 
 /* problem */
 .pains { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -208,7 +208,7 @@ p { margin: 0; }
 .who-list button { display: flex; align-items: center; gap: 12px; text-align: left; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font: 800 16px/1.2 var(--f); transition: border-color .2s, background .2s, transform .2s; }
 .who-list button:hover { border-color: var(--pink); transform: translateX(4px); }
 .who-list button[aria-selected="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
-.who-list button[aria-selected="true"] svg polygon { fill: #fff; stroke: #fff; }
+.who-list button[aria-selected="true"] svg path { fill: #fff; }
 .who-panel { display: grid; gap: 16px; padding: clamp(24px, 3vw, 40px); border-radius: 26px; background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(12px); animation: panel-in .5s cubic-bezier(.2, .8, .2, 1); }
 .who-panel h3 { font-size: clamp(28px, 3vw, 42px); }
 .who-panel p { color: var(--ink-2); font-size: 17px; }
