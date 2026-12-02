@@ -58,7 +58,7 @@ const WaIcon = () => (
 export function App() {
   const [lang, setLang] = useState<Lang>(() => pick("cp-lang", ["pt", "en", "es"] as const, browserLang()));
   const [theme, setTheme] = useState<Theme>(() => pick("cp-theme", ["dark", "light"] as const, "dark"));
-  const [who, setWho] = useState("travel");
+  const [who, setWho] = useState("daily");
   const [menu, setMenu] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const t = COPY[lang];
@@ -193,11 +193,11 @@ export function App() {
           </div>
         </section>
 
-        {/* 3 · One app, three powers: the mark bursts apart */}
+        {/* 3 · One app, three powers: the scattered pieces assemble into the mark */}
         <section className="band split" id="pillars">
           <div className="wrap split-in">
             <div className="slot slot-split" data-hex data-spread="1">
-              <HexStill spread={1} />
+              <HexStill />
             </div>
             <div className="head center">
               <span className="eyebrow">{P.eyebrow}</span>
@@ -292,7 +292,7 @@ export function App() {
                 <ul className="ticks">{prof.li.map((l) => <li key={l}>{l}</li>)}</ul>
                 <div className="who-cta">
                   <Stores soon={t.hero.soon} />
-                  <a className="btn btn-wa" href={waLink(t.waProfile.replace("{p}", prof.label.toLowerCase()))} target="_blank" rel="noreferrer">
+                  <a className="btn btn-wa" href={waLink(t.waProfile.replace("{p}", ("me" in prof && prof.me) || prof.label.toLowerCase()))} target="_blank" rel="noreferrer">
                     <WaIcon />
                     {t.who.talk}
                   </a>
@@ -334,9 +334,9 @@ export function App() {
               <h2><Words text={t.trust.h2} /></h2>
             </div>
             <ul className="trust-grid">
-              {t.trust.items.map((it) => (
+              {t.trust.items.map((it, i) => (
                 <li key={it.t} className="trust-i">
-                  <Mark size={34} />
+                  <TrustIcon kind={(["id", "fee", "people"] as const)[i] ?? "id"} />
                   <b>{it.t}</b>
                   <p>{it.d}</p>
                 </li>
@@ -399,5 +399,43 @@ export function App() {
       </footer>
       <HexActor />
     </div>
+  );
+}
+
+/**
+ * One icon per trust promise, so each card says what it means at a glance:
+ * an ID card with a check (identity verification), a receipt with the cost
+ * shown (clear fees) and a speech bubble with a person (real human support).
+ */
+function TrustIcon({ kind }: { kind: "id" | "fee" | "people" }) {
+  const common = { width: 26, height: 26, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  return (
+    <span className="trust-ico">
+      {kind === "id" && (
+        <svg {...common}>
+          <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+          <circle cx="8.5" cy="11" r="2.2" />
+          <path d="M5 16.2c.7-1.6 2-2.4 3.5-2.4s2.8.8 3.5 2.4" />
+          <path d="M14.5 10h4M14.5 13h2.5" />
+          <path d="m15.5 16.3 1.3 1.2 2.6-2.6" />
+        </svg>
+      )}
+      {kind === "fee" && (
+        <svg {...common}>
+          <path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z" />
+          <path d="M9 8h6M9 11.5h6" />
+          <path d="m9.5 17 5-3.5" />
+          <circle cx="9.7" cy="14.2" r=".6" fill="currentColor" />
+          <circle cx="14.3" cy="16.6" r=".6" fill="currentColor" />
+        </svg>
+      )}
+      {kind === "people" && (
+        <svg {...common}>
+          <path d="M21 11.5c0 4.1-4 7.5-9 7.5-1.3 0-2.6-.2-3.7-.6L3.5 20l1.3-3.6C3.7 15 3 13.3 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5z" />
+          <circle cx="12" cy="9.6" r="2" />
+          <path d="M8.8 15c.6-1.6 1.8-2.5 3.2-2.5s2.6.9 3.2 2.5" />
+        </svg>
+      )}
+    </span>
   );
 }

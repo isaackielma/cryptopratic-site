@@ -55,6 +55,17 @@ export function useMotion(root: RefObject<HTMLElement | null>, deps: unknown[]) 
           onComplete: () => gsap.set(pains, { clearProps: "transform" }),
         });
 
+      /* The logo assembles: as its slot scrolls up, the scattered pieces fly together and lock into the
+         finished mark before the heading arrives (HexActor reads data-spread every frame). */
+      const splitSlot = q(".slot-split")[0] as HTMLElement | undefined;
+      if (splitSlot)
+        ScrollTrigger.create({
+          trigger: splitSlot, start: "top bottom", end: "center 58%",
+          onUpdate: (self) => (splitSlot.dataset.spread = Math.pow(1 - self.progress, 1.4).toFixed(3)),
+          onLeave: () => (splitSlot.dataset.spread = "0"),
+          onLeaveBack: () => (splitSlot.dataset.spread = "1"),
+        });
+
       /* The split: the three powers fly out of the centre as the mark bursts. */
       const trio = q(".trio-i");
       if (trio.length) {
