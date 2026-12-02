@@ -192,8 +192,7 @@ p { margin: 0; }
 .conv-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .conv-a { font: 900 clamp(30px, 3.6vw, 44px)/1.05 var(--f); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .conv-cur { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font: 800 14px/1 var(--f); }
-.flag-br { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle, #2148a8 0 28%, transparent 29%), linear-gradient(45deg, transparent 32%, #ffd500 32% 68%, transparent 68%), #12a14b; }
-.coin-usdt { width: 18px; height: 18px; border-radius: 50%; background: #26a17b; color: #fff; display: grid; place-items: center; font: 900 12px/1 var(--f); font-style: normal; }
+.flag-br, .coin-usdt { width: 18px; height: 18px; border-radius: 50%; flex: none; display: block; }
 .conv-swap { justify-self: center; width: 44px; height: 44px; margin: -26px 0; z-index: 1; border-radius: 50%; display: grid; place-items: center; background: var(--pink); color: #fff; box-shadow: 0 0 0 6px var(--bg); }
 .conv-swap svg { width: 22px; height: 22px; }
 .conv-slider { position: relative; height: 8px; margin: 14px 6px 4px; border-radius: 99px; background: var(--line); }
