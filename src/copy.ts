@@ -2,15 +2,15 @@ export type Lang = "pt" | "en" | "es";
 
 const pt = {
   seo: {
-    title: "CryptoPratic | Cartão internacional, remessas baratas e cripto em um app",
-    desc: "Cartão internacional lastreado em cripto, envios para o exterior com taxas baixas e compra e venda de cripto em poucos toques. Para você e para a sua empresa.",
+    title: "CryptoPratic | Cripto no dia a dia: cartão, remessas e compra e venda em um app",
+    desc: "Use cripto no dia a dia, no Brasil e no mundo: cartão lastreado em cripto, envios para o exterior com taxas baixas e compra e venda de cripto em poucos toques. Para você e para a sua empresa.",
   },
   nav: { card: "Cartão", send: "Remessas", ramp: "Cripto", who: "Para quem", how: "Como funciona", download: "Baixar o app" },
   hero: {
     eyebrow: "Cartão · Remessas · Cripto",
     h1a: "Seu dinheiro,",
     h1b: "sem fronteiras.",
-    lead: "Um app para você e para a sua empresa: cartão internacional lastreado em cripto, envios para o exterior por uma fração do custo e entrada e saída da cripto em poucos toques.",
+    lead: "Um app para usar cripto no dia a dia, no Brasil e em qualquer lugar do mundo: cartão lastreado em cripto para o mercado, os apps e as viagens, envios para o exterior por uma fração do custo e entrada e saída da cripto em poucos toques.",
     soon: "Em breve",
     talk: "Fale com a gente",
   },
@@ -20,18 +20,18 @@ const pt = {
     items: [
       { t: "Taxas escondidas", d: "Câmbio salgado, tarifa de envio, tarifa de recebimento. Você só descobre o custo real depois." },
       { t: "Dias de espera", d: "Uma transferência internacional ainda pode levar dias, passando por vários bancos no caminho." },
-      { t: "Cripto parece difícil", d: "Corretoras, carteiras, redes, endereços. Para a maioria das pessoas, é complicado demais." },
+      { t: "Cripto parada", d: "Corretoras, carteiras, redes, endereços. E mesmo quem tem cripto não consegue usar para pagar o dia a dia." },
     ],
   },
   pillars: {
     eyebrow: "Um app, três superpoderes",
-    h2: "Tudo o que o seu dinheiro precisa para cruzar o mundo.",
+    h2: "Tudo o que o seu dinheiro precisa, aqui e no mundo.",
     card: {
       n: "01",
       k: "Cartão internacional",
-      h: "Um cartão que fala a língua do mundo inteiro.",
-      d: "Cartão internacional lastreado em cripto, aceito onde houver Visa ou Mastercard. Pague viagens, assinaturas e compras no exterior direto do seu saldo.",
-      li: ["Compras no mundo todo", "Saldo em cripto convertido na hora", "Cartão virtual na hora, físico em breve"],
+      h: "Pague com cripto no dia a dia, aqui e lá fora.",
+      d: "Cartão lastreado em cripto, aceito onde houver Visa ou Mastercard: no mercado, na farmácia, nos apps e nas viagens. Você paga direto do seu saldo, no Brasil ou em qualquer país.",
+      li: ["No Brasil e no mundo todo", "Saldo em cripto convertido na hora", "Cartão virtual na hora, físico em breve"],
     },
     send: {
       n: "02",
@@ -63,6 +63,7 @@ const pt = {
     forYou: "Para você",
     talk: "Quero saber mais",
     profiles: [
+      { id: "daily", label: "Dia a dia", me: "alguém que quer usar cripto no dia a dia", h: "Use cripto como dinheiro, todo dia.", d: "Pague o mercado, a farmácia e os apps com o cartão, direto do seu saldo em cripto, no Brasil ou em qualquer lugar.", li: ["Aceito onde houver Visa ou Mastercard", "Converta só o que gastar, na hora", "Acompanhe tudo pelo app"] },
       { id: "travel", label: "Viajante", h: "Viaje sem pagar caro no cartão.", d: "Use o cartão internacional em qualquer país e veja o custo antes de pagar.", li: ["Compras no exterior sem surpresa", "Saldo em cripto convertido na hora", "Controle tudo pelo app"] },
       { id: "freelancer", label: "Recebo do exterior", h: "Receba de clientes lá fora em minutos.", d: "Freelancers, criadores e profissionais remotos recebem do mundo todo sem perder dinheiro no caminho.", li: ["Receba em minutos", "Taxa clara", "Saque para a sua conta quando quiser"] },
       { id: "business", label: "Empresa", h: "Pague e receba do mundo inteiro.", d: "Importadores, exportadores e empresas com fornecedores ou time lá fora pagam e recebem com custo baixo.", li: ["Pagamentos internacionais rápidos", "Menos custo de câmbio", "Cartões para a equipe"] },
@@ -75,7 +76,7 @@ const pt = {
     steps: [
       { t: "Baixe o app", d: "Disponível em breve na App Store e no Google Play." },
       { t: "Verifique sua identidade", d: "Um cadastro rápido, com foto do documento e selfie." },
-      { t: "Use pelo mundo", d: "Cartão, remessas e cripto, tudo em um só lugar." },
+      { t: "Use no dia a dia", d: "No Brasil e no mundo: cartão, remessas e cripto, tudo em um só lugar." },
     ],
     screens: ["Bem-vindo", "Verificação", "Saldo"],
   },
@@ -99,15 +100,15 @@ type Copy = typeof pt;
 
 const en: Copy = {
   seo: {
-    title: "CryptoPratic | International card, low-cost transfers and crypto in one app",
-    desc: "An international card backed by crypto, cross-border transfers at low fees, and buying and selling crypto in a few taps. For you and for your business.",
+    title: "CryptoPratic | Everyday crypto: card, transfers and buy and sell in one app",
+    desc: "Use crypto every day, at home and abroad: a card backed by crypto, cross-border transfers at low fees, and buying and selling crypto in a few taps. For you and for your business.",
   },
   nav: { card: "Card", send: "Transfers", ramp: "Crypto", who: "Who it's for", how: "How it works", download: "Get the app" },
   hero: {
     eyebrow: "Card · Transfers · Crypto",
     h1a: "Your money,",
     h1b: "without borders.",
-    lead: "One app for you and your business: an international card backed by crypto, cross-border transfers at a fraction of the cost, and moving in and out of crypto in a few taps.",
+    lead: "One app to use crypto every day, at home and anywhere in the world: a card backed by crypto for groceries, apps and travel, cross-border transfers at a fraction of the cost, and moving in and out of crypto in a few taps.",
     soon: "Coming soon",
     talk: "Talk to us",
   },
@@ -117,18 +118,18 @@ const en: Copy = {
     items: [
       { t: "Hidden fees", d: "A steep exchange rate, a sending fee, a receiving fee. You only find out the real cost afterwards." },
       { t: "Days of waiting", d: "An international transfer can still take days, passing through several banks on the way." },
-      { t: "Crypto feels hard", d: "Exchanges, wallets, networks, addresses. For most people, it's just too complicated." },
+      { t: "Crypto sits idle", d: "Exchanges, wallets, networks, addresses. And even people who hold crypto can't use it to pay for everyday things." },
     ],
   },
   pillars: {
     eyebrow: "One app, three superpowers",
-    h2: "Everything your money needs to cross the world.",
+    h2: "Everything your money needs, at home and abroad.",
     card: {
       n: "01",
       k: "International card",
-      h: "A card that speaks the whole world's language.",
-      d: "An international card backed by crypto, accepted wherever Visa or Mastercard is. Pay for travel, subscriptions and purchases abroad straight from your balance.",
-      li: ["Shop anywhere in the world", "Crypto balance converted on the spot", "Virtual card instantly, physical card soon"],
+      h: "Pay with crypto every day, at home and abroad.",
+      d: "A card backed by crypto, accepted wherever Visa or Mastercard is: at the supermarket, the pharmacy, in apps and on your travels. You pay straight from your balance, at home or in any country.",
+      li: ["At home and anywhere in the world", "Crypto balance converted on the spot", "Virtual card instantly, physical card soon"],
     },
     send: {
       n: "02",
@@ -160,6 +161,7 @@ const en: Copy = {
     forYou: "For you",
     talk: "Tell me more",
     profiles: [
+      { id: "daily", label: "Everyday spending", me: "someone who wants to use crypto every day", h: "Use crypto like money, every day.", d: "Pay for groceries, the pharmacy and apps with the card, straight from your crypto balance, at home or anywhere.", li: ["Accepted wherever Visa or Mastercard is", "Convert only what you spend, on the spot", "Track everything in the app"] },
       { id: "travel", label: "Traveller", h: "Travel without overpaying on your card.", d: "Use the international card in any country and see the cost before you pay.", li: ["No surprises abroad", "Crypto balance converted on the spot", "Control everything in the app"] },
       { id: "freelancer", label: "I get paid from abroad", h: "Get paid by clients abroad in minutes.", d: "Freelancers, creators and remote professionals get paid from anywhere without losing money on the way.", li: ["Paid in minutes", "Clear fee", "Withdraw to your account anytime"] },
       { id: "business", label: "Business", h: "Pay and get paid across the world.", d: "Importers, exporters and companies with suppliers or teams abroad pay and get paid at low cost.", li: ["Fast international payments", "Lower FX costs", "Cards for your team"] },
@@ -172,7 +174,7 @@ const en: Copy = {
     steps: [
       { t: "Download the app", d: "Coming soon to the App Store and Google Play." },
       { t: "Verify your identity", d: "A quick sign-up with a photo of your ID and a selfie." },
-      { t: "Use it worldwide", d: "Card, transfers and crypto, all in one place." },
+      { t: "Use it every day", d: "At home and abroad: card, transfers and crypto, all in one place." },
     ],
     screens: ["Welcome", "Verification", "Balance"],
   },
@@ -194,15 +196,15 @@ const en: Copy = {
 
 const es: Copy = {
   seo: {
-    title: "CryptoPratic | Tarjeta internacional, envíos baratos y cripto en una app",
-    desc: "Tarjeta internacional respaldada en cripto, envíos al exterior con comisiones bajas y compra y venta de cripto en pocos toques. Para ti y para tu empresa.",
+    title: "CryptoPratic | Cripto en el día a día: tarjeta, envíos y compra y venta en una app",
+    desc: "Usa cripto en el día a día, en tu país y en el mundo: tarjeta respaldada en cripto, envíos al exterior con comisiones bajas y compra y venta de cripto en pocos toques. Para ti y para tu empresa.",
   },
   nav: { card: "Tarjeta", send: "Envíos", ramp: "Cripto", who: "Para quién", how: "Cómo funciona", download: "Descargar la app" },
   hero: {
     eyebrow: "Tarjeta · Envíos · Cripto",
     h1a: "Tu dinero,",
     h1b: "sin fronteras.",
-    lead: "Una app para ti y para tu empresa: tarjeta internacional respaldada en cripto, envíos al exterior por una fracción del costo y entrada y salida de la cripto en pocos toques.",
+    lead: "Una app para usar cripto en el día a día, en tu país y en cualquier lugar del mundo: tarjeta respaldada en cripto para el súper, las apps y los viajes, envíos al exterior por una fracción del costo y entrada y salida de la cripto en pocos toques.",
     soon: "Muy pronto",
     talk: "Habla con nosotros",
   },
@@ -212,18 +214,18 @@ const es: Copy = {
     items: [
       { t: "Comisiones ocultas", d: "Un tipo de cambio caro, comisión de envío, comisión de recepción. El costo real lo descubres después." },
       { t: "Días de espera", d: "Una transferencia internacional todavía puede tardar días, pasando por varios bancos en el camino." },
-      { t: "La cripto parece difícil", d: "Exchanges, billeteras, redes, direcciones. Para la mayoría, es demasiado complicado." },
+      { t: "Cripto parada", d: "Exchanges, billeteras, redes, direcciones. E incluso quien tiene cripto no puede usarla para pagar el día a día." },
     ],
   },
   pillars: {
     eyebrow: "Una app, tres superpoderes",
-    h2: "Todo lo que tu dinero necesita para cruzar el mundo.",
+    h2: "Todo lo que tu dinero necesita, aquí y en el mundo.",
     card: {
       n: "01",
       k: "Tarjeta internacional",
-      h: "Una tarjeta que habla el idioma del mundo entero.",
-      d: "Tarjeta internacional respaldada en cripto, aceptada donde haya Visa o Mastercard. Paga viajes, suscripciones y compras en el exterior directo desde tu saldo.",
-      li: ["Compras en todo el mundo", "Saldo en cripto convertido al instante", "Tarjeta virtual al instante, física muy pronto"],
+      h: "Paga con cripto en el día a día, aquí y afuera.",
+      d: "Tarjeta respaldada en cripto, aceptada donde haya Visa o Mastercard: en el súper, en la farmacia, en las apps y en los viajes. Pagas directo desde tu saldo, en tu país o en cualquier otro.",
+      li: ["En tu país y en todo el mundo", "Saldo en cripto convertido al instante", "Tarjeta virtual al instante, física muy pronto"],
     },
     send: {
       n: "02",
@@ -255,6 +257,7 @@ const es: Copy = {
     forYou: "Para ti",
     talk: "Quiero saber más",
     profiles: [
+      { id: "daily", label: "Día a día", me: "alguien que quiere usar cripto en el día a día", h: "Usa la cripto como dinero, todos los días.", d: "Paga el súper, la farmacia y las apps con la tarjeta, directo desde tu saldo en cripto, en tu país o en cualquier lugar.", li: ["Aceptada donde haya Visa o Mastercard", "Convierte solo lo que gastas, al instante", "Sigue todo desde la app"] },
       { id: "travel", label: "Viajero", h: "Viaja sin pagar de más con tu tarjeta.", d: "Usa la tarjeta internacional en cualquier país y ve el costo antes de pagar.", li: ["Sin sorpresas en el exterior", "Saldo en cripto convertido al instante", "Controla todo desde la app"] },
       { id: "freelancer", label: "Cobro del exterior", h: "Cobra a clientes del exterior en minutos.", d: "Freelancers, creadores y profesionales remotos cobran desde cualquier lugar sin perder dinero en el camino.", li: ["Cobra en minutos", "Comisión clara", "Retira a tu cuenta cuando quieras"] },
       { id: "business", label: "Empresa", h: "Paga y cobra en todo el mundo.", d: "Importadores, exportadores y empresas con proveedores o equipos en el exterior pagan y cobran con bajo costo.", li: ["Pagos internacionales rápidos", "Menos costo cambiario", "Tarjetas para tu equipo"] },
@@ -267,7 +270,7 @@ const es: Copy = {
     steps: [
       { t: "Descarga la app", d: "Muy pronto en App Store y Google Play." },
       { t: "Verifica tu identidad", d: "Un registro rápido con foto de tu documento y una selfie." },
-      { t: "Úsala en todo el mundo", d: "Tarjeta, envíos y cripto, todo en un solo lugar." },
+      { t: "Úsala en el día a día", d: "Aquí y en el mundo: tarjeta, envíos y cripto, todo en un solo lugar." },
     ],
     screens: ["Bienvenido", "Verificación", "Saldo"],
   },
