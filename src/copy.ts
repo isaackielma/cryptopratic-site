@@ -56,8 +56,8 @@ const pt = {
   },
   "caps": {
     "card": "Seu cartão global começa com um Pix.",
-    "send": "Recebeu do filho que mora fora, em minutos.",
-    "ramp": "Simples a ponto de qualquer pessoa usar."
+    "send": "O filho mandou de fora. Chegou em minutos.",
+    "ramp": "“Só isso? Já trocou.”"
   },
   "pillars": {
     "eyebrow": "Um app, três superpoderes",
@@ -290,8 +290,8 @@ const en: Copy = {
   },
   "caps": {
     "card": "Your global card starts with a Pix.",
-    "send": "Received from a son living abroad, in minutes.",
-    "ramp": "Simple enough for anyone to use."
+    "send": "Their son sent it from abroad. It arrived in minutes.",
+    "ramp": "“That's it? Already swapped.”"
   },
   "pillars": {
     "eyebrow": "One app, three superpowers",
@@ -522,8 +522,8 @@ const es: Copy = {
   },
   "caps": {
     "card": "Tu tarjeta global empieza con un Pix.",
-    "send": "Recibió de su hijo que vive afuera, en minutos.",
-    "ramp": "Tan simple que cualquiera puede usarla."
+    "send": "Su hijo envió desde afuera. Llegó en minutos.",
+    "ramp": "“¿Solo eso? Ya cambió.”"
   },
   "pillars": {
     "eyebrow": "Una app, tres superpoderes",

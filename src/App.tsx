@@ -253,7 +253,7 @@ export function App() {
         <section className="pillar pillar-alt" id="send">
           <div className="wrap pillar-grid">
             <div className="pillar-vis with-photo">
-              <Photo src="senior-man" cap={t.caps.send} />
+              <Photo src="receive" cap={t.caps.send} />
               <div className="race" aria-hidden="true">
                 <div className="race-row bank">
                   <span>{P.send.bank}</span>
@@ -286,7 +286,7 @@ export function App() {
               <ul className="ticks">{P.ramp.li.map((l) => <li key={l}>{l}</li>)}</ul>
             </div>
             <div className="pillar-vis with-photo">
-              <Photo src="grandma-phone" cap={t.caps.ramp} />
+              <Photo src="surprised" cap={t.caps.ramp} />
               <Converter from={P.ramp.from} to={P.ramp.to} note={P.ramp.note} usd={P.ramp.usd} />
             </div>
           </div>
