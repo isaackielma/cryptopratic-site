@@ -15,9 +15,29 @@ const pick = <T,>(key: string, ok: readonly T[], fallback: T): T => {
   }
   return fallback;
 };
-const browserLang = (): Lang => {
-  const l = (navigator.language || "pt").slice(0, 2);
-  return l === "en" ? "en" : l === "es" ? "es" : "pt";
+/* Time zones of Portuguese- and Spanish-speaking countries. The device's time zone says where the visitor
+   is without any network call or location prompt. */
+const PT_ZONES = /^(America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Maceio|Santarem|Noronha|Eirunepe)|Europe\/Lisbon|Atlantic\/(Madeira|Azores|Cape_Verde)|Africa\/(Luanda|Maputo|Bissau|Sao_Tome))$/;
+const ES_ZONES = /^(America\/(Argentina\/.+|Buenos_Aires|Cordoba|Mendoza|Montevideo|Santiago|Punta_Arenas|Bogota|Lima|Caracas|La_Paz|Asuncion|Guayaquil|Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Guatemala|El_Salvador|Tegucigalpa|Managua|Costa_Rica|Panama|Havana|Santo_Domingo|Puerto_Rico)|Europe\/Madrid|Africa\/(Ceuta|Malabo)|Atlantic\/Canary|Pacific\/(Easter|Galapagos))$/;
+
+/**
+ * The language a first-time visitor sees, by country: Portuguese in Brazil, Portugal and other
+ * Portuguese-speaking countries, Spanish in Spain and Spanish-speaking Latin America, English everywhere
+ * else. If the device gives no time zone, fall back to the browser's language.
+ */
+export const countryLang = (zone?: string, browser?: string): Lang => {
+  if (zone) return PT_ZONES.test(zone) ? "pt" : ES_ZONES.test(zone) ? "es" : "en";
+  const l = (browser || "en").slice(0, 2);
+  return l === "pt" ? "pt" : l === "es" ? "es" : "en";
+};
+const visitorLang = (): Lang => {
+  let zone: string | undefined;
+  try {
+    zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch {
+    /* ignore */
+  }
+  return countryLang(zone, navigator.language);
 };
 
 /** A headline split into masked words that motion.ts raises one by one; screen readers get the sentence once. */
@@ -56,12 +76,21 @@ const WaIcon = () => (
 );
 
 export function App() {
-  const [lang, setLang] = useState<Lang>(() => pick("cp-lang", ["pt", "en", "es"] as const, browserLang()));
+  const [lang, setLang] = useState<Lang>(() => pick("cp-lang-choice", ["pt", "en", "es"] as const, visitorLang()));
   const [theme, setTheme] = useState<Theme>(() => pick("cp-theme", ["dark", "light"] as const, "dark"));
   const [who, setWho] = useState("daily");
   const [menu, setMenu] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const t = COPY[lang];
+  // A language picked by hand is remembered; otherwise each visit follows the visitor's country.
+  const chooseLang = (l: Lang) => {
+    setLang(l);
+    try {
+      localStorage.setItem("cp-lang-choice", l);
+    } catch {
+      /* ignore */
+    }
+  };
 
   useMotion(root, [lang]);
 
@@ -71,11 +100,6 @@ export function App() {
     document.querySelector('meta[name="description"]')?.setAttribute("content", t.seo.desc);
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", t.seo.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute("content", t.seo.desc);
-    try {
-      localStorage.setItem("cp-lang", lang);
-    } catch {
-      /* ignore */
-    }
   }, [lang, t]);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -114,7 +138,7 @@ export function App() {
           <div className="nav-r">
             <div className="seg" role="group" aria-label="Idioma / Language">
               {(["pt", "en", "es"] as const).map((l) => (
-                <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>
+                <button key={l} type="button" aria-pressed={lang === l} onClick={() => chooseLang(l)}>
                   {l.toUpperCase()}
                 </button>
               ))}
