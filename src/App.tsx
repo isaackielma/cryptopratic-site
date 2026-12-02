@@ -15,9 +15,70 @@ const pick = <T,>(key: string, ok: readonly T[], fallback: T): T => {
   }
   return fallback;
 };
-const browserLang = (): Lang => {
-  const l = (navigator.language || "pt").slice(0, 2);
-  return l === "en" ? "en" : l === "es" ? "es" : "pt";
+/* Time zones of Portuguese- and Spanish-speaking countries. The device's time zone says where the visitor
+   is without any network call or location prompt. */
+const PT_ZONES = /^(America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Maceio|Santarem|Noronha|Eirunepe)|Europe\/Lisbon|Atlantic\/(Madeira|Azores|Cape_Verde)|Africa\/(Luanda|Maputo|Bissau|Sao_Tome))$/;
+const ES_ZONES = /^(America\/(Argentina\/.+|Buenos_Aires|Cordoba|Mendoza|Montevideo|Santiago|Punta_Arenas|Bogota|Lima|Caracas|La_Paz|Asuncion|Guayaquil|Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Guatemala|El_Salvador|Tegucigalpa|Managua|Costa_Rica|Panama|Havana|Santo_Domingo|Puerto_Rico)|Europe\/Madrid|Africa\/(Ceuta|Malabo)|Atlantic\/Canary|Pacific\/(Easter|Galapagos))$/;
+
+/**
+ * The language a first-time visitor sees, by country: Portuguese in Brazil, Portugal and other
+ * Portuguese-speaking countries, Spanish in Spain and Spanish-speaking Latin America, English everywhere
+ * else. If the device gives no time zone, fall back to the browser's language.
+ */
+export const countryLang = (zone?: string, browser?: string): Lang => {
+  if (zone) return PT_ZONES.test(zone) ? "pt" : ES_ZONES.test(zone) ? "es" : "en";
+  const l = (browser || "en").slice(0, 2);
+  return l === "pt" ? "pt" : l === "es" ? "es" : "en";
+};
+const PT_COUNTRIES = ["BR", "PT", "AO", "MZ", "CV", "GW", "ST", "TL"];
+const ES_COUNTRIES = ["ES", "AR", "UY", "MX", "CO", "CL", "PE", "VE", "EC", "BO", "PY", "GT", "HN", "SV", "NI", "CR", "PA", "CU", "DO", "PR", "GQ"];
+export const langOfCountry = (cc: string): Lang => (PT_COUNTRIES.includes(cc) ? "pt" : ES_COUNTRIES.includes(cc) ? "es" : "en");
+
+/**
+ * Where the visitor's connection is, as a two-letter country code, or null if it cannot be found within
+ * a second and a half. Asks Cloudflare's trace endpoint (it answers "loc=BR"); nothing is stored but the
+ * country, for this browser session.
+ */
+async function countryByNetwork(): Promise<string | null> {
+  try {
+    const saved = sessionStorage.getItem("cp-country");
+    if (saved) return saved;
+  } catch {
+    /* ignore */
+  }
+  const ask = async (url: string) => {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 1500);
+    try {
+      const txt = await (await fetch(url, { signal: ctl.signal, cache: "no-store" })).text();
+      const m = /^loc=([A-Z]{2})$/m.exec(txt);
+      if (!m) throw new Error("no country");
+      return m[1];
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+  try {
+    const cc = await Promise.any([ask("/cdn-cgi/trace"), ask("https://www.cloudflare.com/cdn-cgi/trace")]);
+    try {
+      sessionStorage.setItem("cp-country", cc);
+    } catch {
+      /* ignore */
+    }
+    return cc;
+  } catch {
+    return null;
+  }
+}
+
+const visitorLang = (): Lang => {
+  let zone: string | undefined;
+  try {
+    zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch {
+    /* ignore */
+  }
+  return countryLang(zone, navigator.language);
 };
 
 /** A headline split into masked words that motion.ts raises one by one; screen readers get the sentence once. */
@@ -56,26 +117,55 @@ const WaIcon = () => (
 );
 
 export function App() {
-  const [lang, setLang] = useState<Lang>(() => pick("cp-lang", ["pt", "en", "es"] as const, browserLang()));
+  const [lang, setLang] = useState<Lang>(() => pick("cp-lang-choice", ["pt", "en", "es"] as const, visitorLang()));
   const [theme, setTheme] = useState<Theme>(() => pick("cp-theme", ["dark", "light"] as const, "dark"));
   const [who, setWho] = useState("daily");
   const [menu, setMenu] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const t = COPY[lang];
+  // Language order: the visitor's own pick, then the country of their connection, then the device's
+  // time zone, then the system language. The page opens on the time-zone guess and corrects itself
+  // if the connection says otherwise.
+  useEffect(() => {
+    let live = true;
+    try {
+      if (localStorage.getItem("cp-lang-choice")) return;
+    } catch {
+      /* ignore */
+    }
+    void countryByNetwork().then((cc) => {
+      let picked = false;
+      try {
+        picked = !!localStorage.getItem("cp-lang-choice"); // the visitor may have picked while we were asking
+      } catch {
+        /* ignore */
+      }
+      if (live && cc && !picked) setLang(langOfCountry(cc));
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+  // A language picked by hand is remembered; otherwise each visit follows the visitor's country.
+  const chooseLang = (l: Lang) => {
+    setLang(l);
+    try {
+      localStorage.setItem("cp-lang-choice", l);
+    } catch {
+      /* ignore */
+    }
+  };
 
   useMotion(root, [lang]);
 
   useEffect(() => {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
     document.title = t.seo.title;
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", t.seo.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", t.seo.desc);
     document.querySelector('meta[name="description"]')?.setAttribute("content", t.seo.desc);
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", t.seo.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute("content", t.seo.desc);
-    try {
-      localStorage.setItem("cp-lang", lang);
-    } catch {
-      /* ignore */
-    }
   }, [lang, t]);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -114,7 +204,7 @@ export function App() {
           <div className="nav-r">
             <div className="seg" role="group" aria-label="Idioma / Language">
               {(["pt", "en", "es"] as const).map((l) => (
-                <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>
+                <button key={l} type="button" aria-pressed={lang === l} onClick={() => chooseLang(l)}>
                   {l.toUpperCase()}
                 </button>
               ))}
@@ -167,7 +257,7 @@ export function App() {
             </div>
             <div className="hero-stage">
               <div className="ring" aria-hidden="true" />
-              <Photo src="card-glass" className="hero-photo" eager />
+              <Photo src="card-glass" className="hero-photo" eager alt={t.pillars.card.k + " CryptoPratic"} />
               <PayChip place={t.hero.chipPlace} paid={t.hero.chipPaid} amount="R$ 18,50" className="hero-chip" />
               <div className="slot slot-hero" data-hex data-spread="0">
                 <HexStill />
@@ -466,10 +556,10 @@ function TrustIcon({ kind }: { kind: "id" | "fee" | "people" }) {
 }
 
 /** A real-life photo in a rounded frame, with an optional caption that says what is happening in it. */
-function Photo({ src, cap, className = "", eager = false }: { src: string; cap?: string; className?: string; eager?: boolean }) {
+function Photo({ src, cap, alt, className = "", eager = false }: { src: string; cap?: string; alt?: string; className?: string; eager?: boolean }) {
   return (
     <figure className={`photo ${className}`}>
-      <img src={`people/${src}.webp`} alt={cap ?? ""} loading={eager ? "eager" : "lazy"} draggable={false} />
+      <img src={`people/${src}.webp`} alt={alt ?? cap ?? ""} loading={eager ? "eager" : "lazy"} decoding="async" fetchPriority={eager ? "high" : undefined} draggable={false} />
       {cap && <figcaption>{cap}</figcaption>}
     </figure>
   );
