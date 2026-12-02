@@ -367,8 +367,7 @@ export function Phone({ screens }: { screens: string[] }) {
       <div className="ph-screen">
         <div className="ph-s ph-s0">
           <svg viewBox="0 0 100 100" className="ph-logo">{ANGLES.map((d, i) => <polygon key={d} points={tri(d)} fill={i < 3 ? "#E62987" : "#fff"} stroke={i < 3 ? "#E62987" : "#fff"} strokeWidth="7" strokeLinejoin="round" />)}</svg>
-          <b>{screens[0]}</b>
-          <span className="ph-btn">cryptopratic</span>
+          <span className="ph-spin" />
         </div>
         <div className="ph-s ph-s1">
           <b>{screens[1]}</b>

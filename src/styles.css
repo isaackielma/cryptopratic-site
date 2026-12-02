@@ -335,3 +335,8 @@ p { margin: 0; }
 .pix-inset figcaption { font-size: 13px; }
 .pix-chip { left: 4%; top: 5%; }
 .pix-inset figcaption { bottom: auto; top: 8px; right: auto; max-width: calc(100% - 16px); }
+/* phone, first screen: the app opening, as in the real app: just the mark on navy and a loader */
+.ph-s0 { align-content: center; justify-items: center; gap: 26px; padding: 0; background: #1F2347; }
+.ph-s0 .ph-logo { width: 34%; height: auto; }
+.ph-spin { width: 26px; height: 26px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .18); border-top-color: #E62987; animation: ph-spin .9s linear infinite; }
+@keyframes ph-spin { to { transform: rotate(360deg); } }
