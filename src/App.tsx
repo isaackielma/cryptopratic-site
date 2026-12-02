@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { COPY, CONTACT, waLink, type Lang } from "./copy";
 import { Mark, Wordmark } from "./Logo";
 import { useMotion } from "./motion";
-import { Card3D, Converter, DataGrid, Globe, HexActor, HexStill, Phone, StoreBadge } from "./Visuals";
+import { Card3D, Converter, DataGrid, HexActor, HexStill, Phone, StoreBadge } from "./Visuals";
 
 type Theme = "dark" | "light";
 
@@ -167,6 +167,8 @@ export function App() {
             </div>
             <div className="hero-stage">
               <div className="ring" aria-hidden="true" />
+              <Photo src="card-glass" className="hero-photo" eager />
+              <PayChip place={t.hero.chipPlace} paid={t.hero.chipPaid} amount="R$ 18,50" className="hero-chip" />
               <div className="slot slot-hero" data-hex data-spread="0">
                 <HexStill />
               </div>
@@ -190,6 +192,23 @@ export function App() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        {/* 2b · Pix global: a real payment at a real counter */}
+        <section className="band pix" id="pix">
+          <div className="wrap pix-grid">
+            <div className="pix-photos">
+              <Photo src="cafe-pay" className="pix-main" />
+              <PayChip place={t.pix.chipPlace} paid={t.pix.chipPaid} amount="R$ 24,00" className="pix-chip" />
+              <Photo src="market-pay" className="pix-inset" cap={t.pix.cap} />
+            </div>
+            <div className="pix-copy">
+              <span className="eyebrow">{t.pix.eyebrow}</span>
+              <h2><Words text={t.pix.h2} /></h2>
+              <p className="lead">{t.pix.lead}</p>
+              <ul className="ticks">{t.pix.li.map((l) => <li key={l}>{l}</li>)}</ul>
+            </div>
           </div>
         </section>
 
@@ -223,15 +242,18 @@ export function App() {
               <p className="lead">{P.card.d}</p>
               <ul className="ticks">{P.card.li.map((l) => <li key={l}>{l}</li>)}</ul>
             </div>
-            <Card3D />
+            <div className="pillar-vis with-photo">
+              <Photo src="card-visa" cap={t.caps.card} />
+              <Card3D />
+            </div>
           </div>
         </section>
 
         {/* 3b · Transfers */}
         <section className="pillar pillar-alt" id="send">
           <div className="wrap pillar-grid">
-            <div className="pillar-vis">
-              <Globe />
+            <div className="pillar-vis with-photo">
+              <Photo src="senior-man" cap={t.caps.send} />
               <div className="race" aria-hidden="true">
                 <div className="race-row bank">
                   <span>{P.send.bank}</span>
@@ -263,7 +285,10 @@ export function App() {
               <p className="lead">{P.ramp.d}</p>
               <ul className="ticks">{P.ramp.li.map((l) => <li key={l}>{l}</li>)}</ul>
             </div>
-            <Converter from={P.ramp.from} to={P.ramp.to} note={P.ramp.note} />
+            <div className="pillar-vis with-photo">
+              <Photo src="grandma-phone" cap={t.caps.ramp} />
+              <Converter from={P.ramp.from} to={P.ramp.to} note={P.ramp.note} usd={P.ramp.usd} />
+            </div>
           </div>
         </section>
 
@@ -437,5 +462,29 @@ function TrustIcon({ kind }: { kind: "id" | "fee" | "people" }) {
         </svg>
       )}
     </span>
+  );
+}
+
+/** A real-life photo in a rounded frame, with an optional caption that says what is happening in it. */
+function Photo({ src, cap, className = "", eager = false }: { src: string; cap?: string; className?: string; eager?: boolean }) {
+  return (
+    <figure className={`photo ${className}`}>
+      <img src={`people/${src}.webp`} alt={cap ?? ""} loading={eager ? "eager" : "lazy"} draggable={false} />
+      {cap && <figcaption>{cap}</figcaption>}
+    </figure>
+  );
+}
+
+/** The receipt of an everyday purchase: where, how much, and that it was paid with digital dollars. */
+function PayChip({ place, paid, amount, className = "" }: { place: string; paid: string; amount: string; className?: string }) {
+  return (
+    <div className={`paychip ${className}`} aria-hidden="true">
+      <span className="paychip-ok">✓</span>
+      <span className="paychip-t">
+        <b>{amount}</b>
+        <small>{place}</small>
+      </span>
+      <em>{paid}</em>
+    </div>
   );
 }

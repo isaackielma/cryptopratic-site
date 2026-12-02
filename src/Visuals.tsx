@@ -332,8 +332,8 @@ export function Globe() {
   return <canvas className="globe" ref={ref} aria-hidden="true" />;
 }
 
-/** On/off-ramp converter: local money on top, crypto below; motion.ts drives the amounts and the slider with the scroll. */
-export function Converter({ from, to, note }: { from: string; to: string; note: string }) {
+/** On/off-ramp converter: reais on top, digital dollars below; motion.ts drives the amounts and the slider with the scroll. */
+export function Converter({ from, to, note, usd }: { from: string; to: string; note: string; usd: string }) {
   return (
     <div className="conv" aria-hidden="true">
       <div className="conv-box">
@@ -350,7 +350,7 @@ export function Converter({ from, to, note }: { from: string; to: string; note: 
         <span className="conv-k">{to}</span>
         <div className="conv-row">
           <b className="conv-a" data-to>185,19</b>
-          <span className="conv-cur"><i className="coin-usdt">₮</i>USDT</span>
+          <span className="conv-cur"><i className="coin-usdt">$</i>{usd}</span>
         </div>
       </div>
       <div className="conv-slider"><span className="conv-fill" /><span className="conv-knob" /></div>
@@ -382,7 +382,7 @@ export function Phone({ screens }: { screens: string[] }) {
           <span className="ph-card" />
           <span className="ph-row"><i className="p" />Netflix<em>−15.49</em></span>
           <span className="ph-row"><i className="n" />Transfer · Lisboa<em>−300.00</em></span>
-          <span className="ph-row"><i className="p" />USDT → BRL<em>+1,000</em></span>
+          <span className="ph-row"><i className="p" />USD → BRL<em>+1,000</em></span>
         </div>
       </div>
     </div>

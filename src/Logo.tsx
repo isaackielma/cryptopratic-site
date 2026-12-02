@@ -1,3 +1,9 @@
+/*
+ * Brand note (internal, never shown on the site): the hexagon refers to the
+ * digital-asset ecosystem and to an offer organised in distinct blocks, one
+ * per option for the client; the triangles are arrows, for movement, exchange
+ * and fluidity. Source: the brand team's logo presentation.
+ */
 /**
  * The CryptoPratic mark, rebuilt from the brand manual: six rounded triangles
  * set on the corners of a hexagon around an open centre. In the two-tone

@@ -99,7 +99,6 @@ export function useMotion(root: RefObject<HTMLElement | null>, deps: unknown[]) 
         const st = { trigger: race, start: "top 92%", end: "top 45%", scrub: 0.6 };
         gsap.fromTo(q(".race-row.bank .race-bar i"), { scaleX: 0 }, { scaleX: 0.28, ease: "none", scrollTrigger: st });
         gsap.fromTo(q(".race-row.us .race-bar i"), { scaleX: 0 }, { scaleX: 1, ease: "power3.out", scrollTrigger: st });
-        gsap.from(q(".globe"), { scale: 0.7, rotation: -30, autoAlpha: 0, duration: 1.4, ease: EASE, scrollTrigger: once(q(".globe")[0], "top 85%") });
       }
 
       /* On/off-ramp: the amounts convert as you scroll, the slider follows. */
@@ -142,6 +141,15 @@ export function useMotion(root: RefObject<HTMLElement | null>, deps: unknown[]) 
       mm.add("(min-width: 861px)", () => {
         gsap.fromTo(q(".phone"), { rotationY: -18 }, { rotationY: 14, ease: "none", scrollTrigger: { trigger: q(".how")[0], start: "top bottom", end: "bottom top", scrub: 0.8 } });
       });
+
+      /* Real-life photos: each frame opens like a shutter and the picture settles; receipts pop in after. */
+      q(".photo").forEach((f) => {
+        gsap.fromTo(f, { clipPath: "inset(12% 12% 12% 12% round 28px)", autoAlpha: 0 }, { clipPath: "inset(0% 0% 0% 0% round 28px)", autoAlpha: 1, duration: 1.2, ease: EASE, scrollTrigger: once(f, "top 88%") });
+        const img = f.querySelector("img");
+        if (img) gsap.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.6, ease: EASE, scrollTrigger: once(f, "top 88%") });
+      });
+      q(".paychip").forEach((c) => gsap.from(c, { y: 24, scale: 0.8, autoAlpha: 0, duration: 0.8, delay: 0.5, ease: "back.out(1.8)", scrollTrigger: once(c, "top 92%") }));
+      gsap.from(q(".pix-copy > *"), { y: 30, autoAlpha: 0, duration: 1, stagger: 0.08, ease: EASE, scrollTrigger: once(".pix-copy", "top 80%") });
 
       /* Trust and partners rise in 3D. */
       const rise = (sel: string) => {
