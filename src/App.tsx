@@ -201,7 +201,7 @@ export function App() {
             <div className="pix-photos">
               <Photo src="cafe-pay" className="pix-main" />
               <PayChip place={t.pix.chipPlace} paid={t.pix.chipPaid} amount="R$ 24,00" className="pix-chip" />
-              <Photo src="market-pay" className="pix-inset" cap={t.pix.cap} />
+              <Photo src="card-couple" className="pix-inset" cap={t.pix.cap} />
             </div>
             <div className="pix-copy">
               <span className="eyebrow">{t.pix.eyebrow}</span>
@@ -286,7 +286,7 @@ export function App() {
               <ul className="ticks">{P.ramp.li.map((l) => <li key={l}>{l}</li>)}</ul>
             </div>
             <div className="pillar-vis with-photo">
-              <Photo src="surprised" cap={t.caps.ramp} />
+              <Photo src="friends" cap={t.caps.ramp} />
               <Converter from={P.ramp.from} to={P.ramp.to} note={P.ramp.note} usd={P.ramp.usd} />
             </div>
           </div>

@@ -52,7 +52,7 @@ const pt = {
     ],
     "chipPlace": "Café da esquina",
     "chipPaid": "Pago com dólar digital",
-    "cap": "No caixa do mercado, é só aproximar."
+    "cap": "Carregando o cartão, direto no app."
   },
   "caps": {
     "card": "Seu cartão global começa com um Pix.",
@@ -286,7 +286,7 @@ const en: Copy = {
     ],
     "chipPlace": "Corner café",
     "chipPaid": "Paid with digital dollars",
-    "cap": "At the supermarket till, just tap."
+    "cap": "Topping up the card, right in the app."
   },
   "caps": {
     "card": "Your global card starts with a Pix.",
@@ -518,7 +518,7 @@ const es: Copy = {
     ],
     "chipPlace": "Café de la esquina",
     "chipPaid": "Pagado con dólar digital",
-    "cap": "En la caja del súper, solo acercas."
+    "cap": "Cargando la tarjeta, directo en la app."
   },
   "caps": {
     "card": "Tu tarjeta global empieza con un Pix.",

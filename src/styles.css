@@ -328,3 +328,10 @@ p { margin: 0; }
 .pillar-vis.with-photo > .photo img { object-position: 50% 40%; }
 #card .pillar-vis.with-photo > .photo { aspect-ratio: 4 / 3.1; }
 #card .pillar-vis.with-photo > .photo img { object-position: 50% 22%; }
+/* Pix global: two real moments, overlapping like photos on a table */
+.pix-photos { padding: 0 0 34% 0; }
+.pix-main { width: 74%; aspect-ratio: 4 / 4.4; }
+.pix-inset { width: 66%; aspect-ratio: 3 / 2; right: 0; bottom: 0; }
+.pix-inset figcaption { font-size: 13px; }
+.pix-chip { left: 4%; top: 5%; }
+.pix-inset figcaption { bottom: auto; top: 8px; right: auto; max-width: calc(100% - 16px); }
