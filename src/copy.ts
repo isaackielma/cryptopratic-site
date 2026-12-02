@@ -157,7 +157,7 @@ const pt = {
         "li": [
           "Pagamentos internacionais rápidos",
           "Menos custo de câmbio",
-          "Cartões para a equipe"
+          "Cartões corporativos para a equipe"
         ]
       },
       {
@@ -391,7 +391,7 @@ const en: Copy = {
         "li": [
           "Fast international payments",
           "Lower FX costs",
-          "Cards for your team"
+          "Corporate cards for your team"
         ]
       },
       {
@@ -623,7 +623,7 @@ const es: Copy = {
         "li": [
           "Pagos internacionales rápidos",
           "Menos costo cambiario",
-          "Tarjetas para tu equipo"
+          "Tarjetas corporativas para tu equipo"
         ]
       },
       {
