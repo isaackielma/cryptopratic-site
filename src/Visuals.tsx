@@ -81,7 +81,7 @@ export function HexActor() {
     document.documentElement.classList.add("hex-on");
     const tris = Array.from(host.querySelectorAll<SVGPolygonElement>("polygon"));
     const BASE = 400;
-    let x = innerWidth / 2, y = innerHeight / 2, s = 0.2, o = 0, spread = 1, rot = 0, vel = 0, lastY = scrollY;
+    let x = innerWidth / 2, y = innerHeight / 2, s = 0.2, o = 0, spread = 1, rot = 0, vel = 0, lastY = scrollY, spin = 0, last = performance.now();
     let raf = 0;
     const t0 = performance.now();
     const loop = (now: number) => {
@@ -118,7 +118,12 @@ export function HexActor() {
       const secs = (now - t0) / 1000;
       rot += (Math.max(-40, Math.min(40, vel * 0.6)) - rot) * 0.06;
       host.style.opacity = o.toFixed(3);
-      host.style.transform = `translate3d(${x - BASE / 2}px, ${y - BASE / 2 + Math.sin(secs * 1.1) * 6}px, 0) scale(${s.toFixed(4)}) rotate(${(rot + secs * 4).toFixed(2)}deg)`;
+      // The pieces drift round while apart; once the mark is whole it settles upright, perfectly aligned.
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      spin += dt * 24 * spread;
+      if (spread < 0.2) spin += (Math.round(spin / 360) * 360 - spin) * 0.12;
+      host.style.transform = `translate3d(${x - BASE / 2}px, ${y - BASE / 2 + Math.sin(secs * 1.1) * 6}px, 0) scale(${s.toFixed(4)}) rotate(${(rot + spin).toFixed(2)}deg)`;
       tris.forEach((p, i) => {
         const a = (ANGLES[i] * Math.PI) / 180;
         const d = spread * 26 + Math.sin(secs * 1.6 + i) * spread * 3;

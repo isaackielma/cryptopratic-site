@@ -193,11 +193,11 @@ export function App() {
           </div>
         </section>
 
-        {/* 3 · One app, three powers: the mark bursts apart */}
+        {/* 3 · One app, three powers: the scattered pieces assemble into the mark */}
         <section className="band split" id="pillars">
           <div className="wrap split-in">
             <div className="slot slot-split" data-hex data-spread="1">
-              <HexStill spread={1} />
+              <HexStill />
             </div>
             <div className="head center">
               <span className="eyebrow">{P.eyebrow}</span>
