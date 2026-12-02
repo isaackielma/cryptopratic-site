@@ -161,6 +161,8 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
     document.title = t.seo.title;
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", t.seo.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", t.seo.desc);
     document.querySelector('meta[name="description"]')?.setAttribute("content", t.seo.desc);
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", t.seo.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute("content", t.seo.desc);
@@ -255,7 +257,7 @@ export function App() {
             </div>
             <div className="hero-stage">
               <div className="ring" aria-hidden="true" />
-              <Photo src="card-glass" className="hero-photo" eager />
+              <Photo src="card-glass" className="hero-photo" eager alt={t.pillars.card.k + " CryptoPratic"} />
               <PayChip place={t.hero.chipPlace} paid={t.hero.chipPaid} amount="R$ 18,50" className="hero-chip" />
               <div className="slot slot-hero" data-hex data-spread="0">
                 <HexStill />
@@ -554,10 +556,10 @@ function TrustIcon({ kind }: { kind: "id" | "fee" | "people" }) {
 }
 
 /** A real-life photo in a rounded frame, with an optional caption that says what is happening in it. */
-function Photo({ src, cap, className = "", eager = false }: { src: string; cap?: string; className?: string; eager?: boolean }) {
+function Photo({ src, cap, alt, className = "", eager = false }: { src: string; cap?: string; alt?: string; className?: string; eager?: boolean }) {
   return (
     <figure className={`photo ${className}`}>
-      <img src={`people/${src}.webp`} alt={cap ?? ""} loading={eager ? "eager" : "lazy"} draggable={false} />
+      <img src={`people/${src}.webp`} alt={alt ?? cap ?? ""} loading={eager ? "eager" : "lazy"} decoding="async" fetchPriority={eager ? "high" : undefined} draggable={false} />
       {cap && <figcaption>{cap}</figcaption>}
     </figure>
   );

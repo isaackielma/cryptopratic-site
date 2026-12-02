@@ -2,8 +2,8 @@ export type Lang = "pt" | "en" | "es";
 
 const pt = {
   "seo": {
-    "title": "CryptoPratic | Da padaria no bairro ao café do outro lado do mundo",
-    "desc": "Seu cartão global começa com um Pix: adicione reais, troque por dólar digital e use o mesmo cartão nas compras do dia a dia e nas viagens. Remessas internacionais e ativos digitais em um só app."
+    "title": "CryptoPratic | Cartão global com dólar digital, Pix e remessas internacionais",
+    "desc": "Da padaria no bairro ao café do outro lado do mundo. Adicione reais com Pix, troque por dólar digital e use o mesmo cartão global no dia a dia e nas viagens. Remessas internacionais com taxa baixa."
   },
   "nav": {
     "card": "Cartão",
@@ -236,8 +236,8 @@ type Copy = typeof pt;
 
 const en: Copy = {
   "seo": {
-    "title": "CryptoPratic | From the corner bakery to a café across the world",
-    "desc": "Your global card starts with a Pix: add reais, swap them for digital dollars and use the same card for everyday shopping and for travel. International transfers and digital assets in one app."
+    "title": "CryptoPratic | Global card with digital dollars, Pix and international transfers",
+    "desc": "From the corner bakery to a café across the world. Add reais with Pix, swap them for digital dollars and use the same global card every day and when you travel. Low-fee international transfers."
   },
   "nav": {
     "card": "Card",
@@ -468,8 +468,8 @@ const en: Copy = {
 
 const es: Copy = {
   "seo": {
-    "title": "CryptoPratic | De la panadería del barrio al café del otro lado del mundo",
-    "desc": "Tu tarjeta global empieza con un Pix: agrega reales, cámbialos por dólar digital y usa la misma tarjeta en las compras del día a día y en los viajes. Envíos internacionales y activos digitales en una sola app."
+    "title": "CryptoPratic | Tarjeta global con dólar digital, Pix y envíos internacionales",
+    "desc": "De la panadería del barrio al café del otro lado del mundo. Agrega reales con Pix, cámbialos por dólar digital y usa la misma tarjeta global en el día a día y en los viajes. Envíos internacionales con comisión baja."
   },
   "nav": {
     "card": "Tarjeta",
