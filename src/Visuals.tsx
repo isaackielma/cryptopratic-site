@@ -337,7 +337,7 @@ export function Converter({ from, to, note, usd }: { from: string; to: string; n
         <span className="conv-k">{from}</span>
         <div className="conv-row">
           <b className="conv-a" data-from>1.000,00</b>
-          <span className="conv-cur"><i className="flag-br" />BRL</span>
+          <span className="conv-cur"><svg className="flag-br" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#009c3b" /><path d="M18 5.5 33 18 18 30.5 3 18Z" fill="#ffdf00" /><circle cx="18" cy="18" r="6.6" fill="#002776" /><path d="M11.6 16.4a13 13 0 0 1 12.6 4.2" fill="none" stroke="#fff" strokeWidth="1.5" /></svg>BRL</span>
         </div>
       </div>
       <div className="conv-swap">
@@ -347,7 +347,7 @@ export function Converter({ from, to, note, usd }: { from: string; to: string; n
         <span className="conv-k">{to}</span>
         <div className="conv-row">
           <b className="conv-a" data-to>185,19</b>
-          <span className="conv-cur"><i className="coin-usdt">$</i>{usd}</span>
+          <span className="conv-cur"><svg className="coin-usdt" viewBox="0 0 2000 2000" aria-hidden="true"><circle cx="1000" cy="1000" r="1000" fill="#53ae94" /><path fill="#fff" d="M1123.42,866.76V718H1463.6V491.34H537.28V718H877.5V866.64C601,879.34,393.1,934.1,393.1,999.7s208,120.36,484.4,133.14v476.5h246V1132.8c276-12.74,483.48-67.46,483.48-133s-207.48-120.26-483.48-133m0,225.64v-.12c-6.94.44-42.6,2.58-122,2.58-63.48,0-108.14-1.8-123.88-2.62v.2C633.34,1081.66,451,1039.12,451,988.22S633.36,894.84,877.62,884V1050.1c16,1.1,61.76,3.8,124.92,3.8,75.86,0,114-3.16,121-3.8V884c243.8,10.86,425.72,53.44,425.72,104.16s-182,93.32-425.72,104.18" /></svg>{usd}</span>
         </div>
       </div>
       <div className="conv-slider"><span className="conv-fill" /><span className="conv-knob" /></div>
